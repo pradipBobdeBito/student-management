@@ -20,12 +20,11 @@ public class Student {
     private long id;
 
     @Column(name = "first_name")
-    @NotBlank(message = "First name is required")
     @Size(min = 2, max = 50, message = "First name must be between 2 and 50 characters")
     private String firstName;
 
     @Column(name = "last_name")
-    @NotBlank(message = "Last name is required")
+    @NotNull(message = "Last name is required")
     @Size(min = 2, max = 50, message = "Last name must be between 2 and 50 characters")
     private String lastName;
 
@@ -46,7 +45,6 @@ public class Student {
 
     @Column(name = "phone_number")
     @NotBlank(message = "Phone number is required")
-    @Pattern(regexp = "^[0-9]{10}$", message = "Phone number must be 10 digits")
     private String phoneNumber;
 
     // Lombok generates the constructors, getters, and setters

@@ -26,7 +26,7 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public Student createStudent(Student student) {
-        logger.info("Creating new student with email: {}", student.getEmailId());
+        logger.debug("Creating new student with email: {}", student.getEmailId());
         Student savedStudent = studentRepository.save(student);
         logger.info("Student created successfully with id: {}", savedStudent.getId());
         return savedStudent;
@@ -34,7 +34,7 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public Page<Student> getAllStudents(Pageable pageable) {
-        logger.debug("Fetching students with pagination: {}", pageable);
+        logger.info("Fetching students with pagination: {}", pageable);
         return studentRepository.findAll(pageable);
     }
 
@@ -46,7 +46,7 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public Optional<Student> getStudentById(Long studentId) {
-        logger.debug("Fetching student with id: {}", studentId);
+        System.out.print("Fetching student with id:" + studentId);
         return studentRepository.findById(studentId);
     }
 
