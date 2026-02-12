@@ -23,6 +23,9 @@ public class StudentController {
 
     @GetMapping
     public ResponseEntity<Page<Student>> getAllStudents(Pageable pageable) {
+        if (pageable == null) {
+            pageable = org.springframework.data.domain.PageRequest.of(0, 10);
+        }
         Page<Student> students = studentService.getAllStudents(pageable);
         return ResponseEntity.ok(students);
     }
@@ -33,20 +36,20 @@ public class StudentController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdStudent);
     }
 
-    @GetMapping("{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<Student> getStudentById(@PathVariable long id) {
         Student student = studentService.getStudentById(id)
                 .orElseThrow(() -> new com.example.firstSpringProject.exception.ResourceNotFoundException("Student not found with id: " + id));
         return ResponseEntity.ok(student);
     }
 
-    @PutMapping("{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<Student> updateStudent(@PathVariable long id, @Valid @RequestBody Student studentDetails) {
         Student updatedStudent = studentService.updateStudent(id, studentDetails);
         return ResponseEntity.ok(updatedStudent);
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteStudent(@PathVariable long id) {
         studentService.deleteStudent(id);
         return ResponseEntity.noContent().build();

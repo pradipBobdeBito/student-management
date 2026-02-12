@@ -46,7 +46,7 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public Optional<Student> getStudentById(Long studentId) {
-        System.out.print("Fetching student with id:" + studentId);
+        logger.debug("Fetching student with id: {}", studentId);
         return studentRepository.findById(studentId);
     }
 
